@@ -1,0 +1,631 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<crm:crmData xmlns:crm="https://example.edu/crm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://example.edu/crm ../schema/crm.xsd" generatedAt="2026-05-17T12:00:00+03:00">
+  <crm:customers>
+    <crm:customer id="CUST-001" status="active">
+      <crm:companyName>NovaTech Solutions</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Emma</crm:firstName>
+        <crm:lastName>Wilson</crm:lastName>
+        <crm:email>emma.wilson@novatech.example</crm:email>
+        <crm:phone>+1-555-0101</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Software</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Austin</crm:city>
+      <crm:createdAt>2025-01-12</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-001" type="email" date="2026-02-14" employeeRef="EMP-001">
+          <crm:summary>Requested an enterprise CRM demo.</crm:summary>
+          <crm:nextAction dueDate="2026-02-20">Send technical proposal</crm:nextAction>
+        </crm:interaction>
+        <crm:interaction id="INT-002" type="meeting" date="2026-03-02" employeeRef="EMP-002">
+          <crm:summary>Discussed API integration requirements.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-001" stage="proposal" value="42000" currency="USD" expectedCloseDate="2026-06-15"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-001" priority="medium" status="open" openedAt="2026-04-01">
+          <crm:title>Sandbox account setup</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-002" status="active">
+      <crm:companyName>GreenMart Retail</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Liam</crm:firstName>
+        <crm:lastName>Brown</crm:lastName>
+        <crm:email>liam.brown@greenmart.example</crm:email>
+        <crm:phone>+1-555-0102</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Retail</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Seattle</crm:city>
+      <crm:createdAt>2025-02-03</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-003" type="call" date="2026-01-22" employeeRef="EMP-002">
+          <crm:summary>Asked for loyalty campaign segmentation.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-002" stage="negotiation" value="18000" currency="USD" expectedCloseDate="2026-05-30"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-003" status="lead">
+      <crm:companyName>BlueHealth Clinic</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Olivia</crm:firstName>
+        <crm:lastName>Garcia</crm:lastName>
+        <crm:email>olivia.garcia@bluehealth.example</crm:email>
+        <crm:phone>+1-555-0103</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Healthcare</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Denver</crm:city>
+      <crm:createdAt>2025-03-15</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-004" type="email" date="2026-02-02" employeeRef="EMP-001">
+          <crm:summary>Requested patient communication workflow details.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-003" stage="qualification" value="26000" currency="USD" expectedCloseDate="2026-07-01"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-004" status="inactive">
+      <crm:companyName>MetroBuild Contractors</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Noah</crm:firstName>
+        <crm:lastName>Davis</crm:lastName>
+        <crm:email>noah.davis@metrobuild.example</crm:email>
+        <crm:phone>+1-555-0104</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Construction</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Chicago</crm:city>
+      <crm:createdAt>2024-11-02</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-005" type="meeting" date="2025-12-16" employeeRef="EMP-003">
+          <crm:summary>Renewal postponed until next fiscal year.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities/>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-002" priority="low" status="closed" openedAt="2025-12-20">
+          <crm:title>Invoice address correction</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-005" status="active">
+      <crm:companyName>EduPrime Academy</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Ava</crm:firstName>
+        <crm:lastName>Martinez</crm:lastName>
+        <crm:email>ava.martinez@eduprime.example</crm:email>
+        <crm:phone>+1-555-0105</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Education</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Boston</crm:city>
+      <crm:createdAt>2025-04-10</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-006" type="call" date="2026-02-28" employeeRef="EMP-002">
+          <crm:summary>Needs parent communication tracking.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-004" stage="won" value="31000" currency="USD" expectedCloseDate="2026-04-18"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-003" priority="high" status="open" openedAt="2026-04-28">
+          <crm:title>Bulk import validation issue</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-006" status="lead">
+      <crm:companyName>FinEdge Advisory</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Ethan</crm:firstName>
+        <crm:lastName>Lee</crm:lastName>
+        <crm:email>ethan.lee@finedge.example</crm:email>
+        <crm:phone>+1-555-0106</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Finance</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>New York</crm:city>
+      <crm:createdAt>2025-05-21</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-007" type="email" date="2026-03-18" employeeRef="EMP-001">
+          <crm:summary>Asked for audit logs and API key controls.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-005" stage="proposal" value="56000" currency="USD" expectedCloseDate="2026-06-22"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-007" status="active">
+      <crm:companyName>Sunrise Hotels</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Mia</crm:firstName>
+        <crm:lastName>Clark</crm:lastName>
+        <crm:email>mia.clark@sunrisehotels.example</crm:email>
+        <crm:phone>+1-555-0107</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Hospitality</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Miami</crm:city>
+      <crm:createdAt>2025-06-06</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-008" type="meeting" date="2026-04-03" employeeRef="EMP-003">
+          <crm:summary>Wants guest complaint analytics.</crm:summary>
+          <crm:nextAction dueDate="2026-04-09">Prepare dashboard sample</crm:nextAction>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-006" stage="negotiation" value="47000" currency="USD" expectedCloseDate="2026-06-01"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-004" priority="medium" status="in_progress" openedAt="2026-04-05">
+          <crm:title>Custom report formatting</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-008" status="active">
+      <crm:companyName>AgroField Supply</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>James</crm:firstName>
+        <crm:lastName>Rodriguez</crm:lastName>
+        <crm:email>james.rodriguez@agrofield.example</crm:email>
+        <crm:phone>+1-555-0108</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Agriculture</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Omaha</crm:city>
+      <crm:createdAt>2025-07-18</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-009" type="call" date="2026-01-30" employeeRef="EMP-002">
+          <crm:summary>Discussed seasonal supplier account tracking.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-007" stage="lost" value="12000" currency="USD" expectedCloseDate="2026-04-30"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-009" status="lead">
+      <crm:companyName>UrbanMove Logistics</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Charlotte</crm:firstName>
+        <crm:lastName>Hernandez</crm:lastName>
+        <crm:email>charlotte.hernandez@urbanmove.example</crm:email>
+        <crm:phone>+1-555-0109</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Logistics</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Atlanta</crm:city>
+      <crm:createdAt>2025-08-09</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-010" type="email" date="2026-02-09" employeeRef="EMP-003">
+          <crm:summary>Requested route-level customer history.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-008" stage="qualification" value="39000" currency="USD" expectedCloseDate="2026-08-10"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-010" status="active">
+      <crm:companyName>CraftWorks Studio</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Benjamin</crm:firstName>
+        <crm:lastName>Young</crm:lastName>
+        <crm:email>benjamin.young@craftworks.example</crm:email>
+        <crm:phone>+1-555-0110</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Design</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Portland</crm:city>
+      <crm:createdAt>2025-09-01</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-011" type="meeting" date="2026-03-29" employeeRef="EMP-001">
+          <crm:summary>Reviewed branding agency workflow automation.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-009" stage="won" value="9000" currency="USD" expectedCloseDate="2026-04-15"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-011" status="active">
+      <crm:companyName>DataHarbor Analytics</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Amelia</crm:firstName>
+        <crm:lastName>King</crm:lastName>
+        <crm:email>amelia.king@dataharbor.example</crm:email>
+        <crm:phone>+1-555-0111</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Analytics</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>San Francisco</crm:city>
+      <crm:createdAt>2025-09-18</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-012" type="call" date="2026-04-11" employeeRef="EMP-001">
+          <crm:summary>Asked for XML export automation.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-010" stage="proposal" value="64000" currency="USD" expectedCloseDate="2026-07-20"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-005" priority="low" status="open" openedAt="2026-04-12">
+          <crm:title>API documentation clarification</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-012" status="lead">
+      <crm:companyName>BrightFoods Co.</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Lucas</crm:firstName>
+        <crm:lastName>Scott</crm:lastName>
+        <crm:email>lucas.scott@brightfoods.example</crm:email>
+        <crm:phone>+1-555-0112</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Food</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Nashville</crm:city>
+      <crm:createdAt>2025-10-02</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-013" type="email" date="2026-04-16" employeeRef="EMP-002">
+          <crm:summary>Interested in campaign response scoring.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-011" stage="qualification" value="22000" currency="USD" expectedCloseDate="2026-08-15"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-013" status="active">
+      <crm:companyName>SecurePath Systems</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Grace</crm:firstName>
+        <crm:lastName>Hill</crm:lastName>
+        <crm:email>grace.hill@securepath.example</crm:email>
+        <crm:phone>+1-555-0113</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Cybersecurity</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Phoenix</crm:city>
+      <crm:createdAt>2025-10-12</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-014" type="call" date="2026-04-19" employeeRef="EMP-001">
+          <crm:summary>Requested role-based access control details.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-012" stage="proposal" value="51000" currency="USD" expectedCloseDate="2026-08-28"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-014" status="lead">
+      <crm:companyName>LakeView Insurance</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Henry</crm:firstName>
+        <crm:lastName>Green</crm:lastName>
+        <crm:email>henry.green@lakeview.example</crm:email>
+        <crm:phone>+1-555-0114</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Insurance</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Madison</crm:city>
+      <crm:createdAt>2025-10-25</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-015" type="email" date="2026-03-21" employeeRef="EMP-002">
+          <crm:summary>Asked for renewal reminder automation.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-013" stage="qualification" value="28000" currency="USD" expectedCloseDate="2026-09-05"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-015" status="active">
+      <crm:companyName>PeakFitness Clubs</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Ella</crm:firstName>
+        <crm:lastName>Adams</crm:lastName>
+        <crm:email>ella.adams@peakfitness.example</crm:email>
+        <crm:phone>+1-555-0115</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Fitness</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Los Angeles</crm:city>
+      <crm:createdAt>2025-11-02</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-016" type="meeting" date="2026-04-23" employeeRef="EMP-003">
+          <crm:summary>Reviewed member retention workflow.</crm:summary>
+          <crm:nextAction dueDate="2026-05-03">Send retention dashboard sample</crm:nextAction>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-014" stage="negotiation" value="33000" currency="USD" expectedCloseDate="2026-06-18"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-006" priority="medium" status="open" openedAt="2026-04-24">
+          <crm:title>Member import template request</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-016" status="inactive">
+      <crm:companyName>NorthStar Media</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Logan</crm:firstName>
+        <crm:lastName>Baker</crm:lastName>
+        <crm:email>logan.baker@northstarmedia.example</crm:email>
+        <crm:phone>+1-555-0116</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Media</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Minneapolis</crm:city>
+      <crm:createdAt>2024-12-08</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-017" type="call" date="2026-01-19" employeeRef="EMP-003">
+          <crm:summary>Account paused after budget reduction.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities/>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-007" priority="low" status="closed" openedAt="2026-01-20">
+          <crm:title>Deactivate old users</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-017" status="active">
+      <crm:companyName>CloudNest Hosting</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Sofia</crm:firstName>
+        <crm:lastName>Nelson</crm:lastName>
+        <crm:email>sofia.nelson@cloudnest.example</crm:email>
+        <crm:phone>+1-555-0117</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Cloud Services</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Raleigh</crm:city>
+      <crm:createdAt>2025-11-16</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-018" type="email" date="2026-04-27" employeeRef="EMP-001">
+          <crm:summary>Needs webhook notifications for account events.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-015" stage="won" value="74000" currency="USD" expectedCloseDate="2026-05-10"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-018" status="lead">
+      <crm:companyName>RiverBank Credit Union</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Jack</crm:firstName>
+        <crm:lastName>Carter</crm:lastName>
+        <crm:email>jack.carter@riverbank.example</crm:email>
+        <crm:phone>+1-555-0118</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Banking</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Columbus</crm:city>
+      <crm:createdAt>2025-12-01</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-019" type="meeting" date="2026-02-25" employeeRef="EMP-002">
+          <crm:summary>Discussed customer consent tracking needs.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-016" stage="proposal" value="68000" currency="USD" expectedCloseDate="2026-07-30"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-019" status="active">
+      <crm:companyName>EcoRide Mobility</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Victoria</crm:firstName>
+        <crm:lastName>Mitchell</crm:lastName>
+        <crm:email>victoria.mitchell@ecoride.example</crm:email>
+        <crm:phone>+1-555-0119</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Transportation</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>San Diego</crm:city>
+      <crm:createdAt>2025-12-12</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-020" type="call" date="2026-03-31" employeeRef="EMP-003">
+          <crm:summary>Requested fleet customer segmentation.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-017" stage="negotiation" value="45000" currency="USD" expectedCloseDate="2026-06-25"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-008" priority="high" status="in_progress" openedAt="2026-04-30">
+          <crm:title>Real-time status integration</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-020" status="active">
+      <crm:companyName>HomeCraft Furnishings</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Owen</crm:firstName>
+        <crm:lastName>Perez</crm:lastName>
+        <crm:email>owen.perez@homecraft.example</crm:email>
+        <crm:phone>+1-555-0120</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Furniture</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Charlotte</crm:city>
+      <crm:createdAt>2026-01-05</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-021" type="email" date="2026-05-01" employeeRef="EMP-002">
+          <crm:summary>Asked for showroom lead capture forms.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-018" stage="qualification" value="17000" currency="USD" expectedCloseDate="2026-09-18"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-021" status="lead">
+      <crm:companyName>VisionCare Optics</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Chloe</crm:firstName>
+        <crm:lastName>Roberts</crm:lastName>
+        <crm:email>chloe.roberts@visioncare.example</crm:email>
+        <crm:phone>+1-555-0121</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Healthcare</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Cleveland</crm:city>
+      <crm:createdAt>2026-01-17</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-022" type="meeting" date="2026-05-02" employeeRef="EMP-001">
+          <crm:summary>Evaluating patient follow-up reminders.</crm:summary>
+          <crm:nextAction dueDate="2026-05-09">Share reminder workflow diagram</crm:nextAction>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-019" stage="proposal" value="24000" currency="USD" expectedCloseDate="2026-08-02"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-022" status="active">
+      <crm:companyName>PulseEvents Agency</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Mason</crm:firstName>
+        <crm:lastName>Turner</crm:lastName>
+        <crm:email>mason.turner@pulseevents.example</crm:email>
+        <crm:phone>+1-555-0122</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Events</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Las Vegas</crm:city>
+      <crm:createdAt>2026-01-29</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-023" type="call" date="2026-05-04" employeeRef="EMP-003">
+          <crm:summary>Needs sponsor relationship tracking.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-020" stage="won" value="36000" currency="USD" expectedCloseDate="2026-05-12"/>
+      </crm:opportunities>
+      <crm:supportTickets>
+        <crm:ticket id="TCK-009" priority="medium" status="open" openedAt="2026-05-05">
+          <crm:title>Event template customization</crm:title>
+        </crm:ticket>
+      </crm:supportTickets>
+    </crm:customer>
+    <crm:customer id="CUST-023" status="inactive">
+      <crm:companyName>SilverLine Manufacturing</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Lily</crm:firstName>
+        <crm:lastName>Phillips</crm:lastName>
+        <crm:email>lily.phillips@silverline.example</crm:email>
+        <crm:phone>+1-555-0123</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Manufacturing</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Detroit</crm:city>
+      <crm:createdAt>2025-08-24</crm:createdAt>
+      <crm:accountManager ref="EMP-002"/>
+      <crm:interactions>
+        <crm:interaction id="INT-024" type="email" date="2026-02-13" employeeRef="EMP-002">
+          <crm:summary>Contract ended after platform migration.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities/>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-024" status="active">
+      <crm:companyName>FreshWave Beverages</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Leo</crm:firstName>
+        <crm:lastName>Campbell</crm:lastName>
+        <crm:email>leo.campbell@freshwave.example</crm:email>
+        <crm:phone>+1-555-0124</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Beverage</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Tampa</crm:city>
+      <crm:createdAt>2026-02-07</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions>
+        <crm:interaction id="INT-025" type="meeting" date="2026-05-06" employeeRef="EMP-001">
+          <crm:summary>Reviewed distributor promotion tracking.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-021" stage="negotiation" value="41000" currency="USD" expectedCloseDate="2026-07-14"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+    <crm:customer id="CUST-025" status="lead">
+      <crm:companyName>Atlas Legal Group</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Aria</crm:firstName>
+        <crm:lastName>Parker</crm:lastName>
+        <crm:email>aria.parker@atlaslegal.example</crm:email>
+        <crm:phone>+1-555-0125</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Legal</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Philadelphia</crm:city>
+      <crm:createdAt>2026-02-18</crm:createdAt>
+      <crm:accountManager ref="EMP-003"/>
+      <crm:interactions>
+        <crm:interaction id="INT-026" type="email" date="2026-05-08" employeeRef="EMP-003">
+          <crm:summary>Asked for matter-based client communication history.</crm:summary>
+        </crm:interaction>
+      </crm:interactions>
+      <crm:opportunities>
+        <crm:opportunity id="OPP-022" stage="qualification" value="30000" currency="USD" expectedCloseDate="2026-09-30"/>
+      </crm:opportunities>
+      <crm:supportTickets/>
+    </crm:customer>
+  </crm:customers>
+  <crm:employees>
+    <crm:employee id="EMP-001">
+      <crm:name>Sophia Carter</crm:name>
+      <crm:role>Senior Account Manager</crm:role>
+    </crm:employee>
+    <crm:employee id="EMP-002">
+      <crm:name>Daniel Evans</crm:name>
+      <crm:role>Customer Success Manager</crm:role>
+    </crm:employee>
+    <crm:employee id="EMP-003">
+      <crm:name>Harper Adams</crm:name>
+      <crm:role>Sales Consultant</crm:role>
+    </crm:employee>
+  </crm:employees>
+</crm:crmData>

@@ -1,0 +1,17 @@
+<crm:customer xmlns:crm="https://example.edu/crm" id="CUST-999" status="lead">
+  <crm:companyName>Example Customer</crm:companyName>
+  <crm:contactPerson>
+    <crm:firstName>Alex</crm:firstName>
+    <crm:lastName>Stone</crm:lastName>
+    <crm:email>alex.stone@example.com</crm:email>
+    <crm:phone>+1-555-0999</crm:phone>
+  </crm:contactPerson>
+  <crm:industry>Technology</crm:industry>
+  <crm:country>United States</crm:country>
+  <crm:city>Dallas</crm:city>
+  <crm:createdAt>2026-05-17</crm:createdAt>
+  <crm:accountManager ref="EMP-001"/>
+  <crm:interactions/>
+  <crm:opportunities/>
+  <crm:supportTickets/>
+</crm:customer>

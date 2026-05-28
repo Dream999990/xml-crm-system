@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:crm="https://example.edu/crm"
+           targetNamespace="https://example.edu/crm"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+  <xs:element name="crmData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="customers">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="customer" type="crm:CustomerType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="employees">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="employee" type="crm:EmployeeType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="generatedAt" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+    <xs:key name="customerIdKey">
+      <xs:selector xpath="crm:customers/crm:customer"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="employeeIdKey">
+      <xs:selector xpath="crm:employees/crm:employee"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:keyref name="accountManagerReference" refer="crm:employeeIdKey">
+      <xs:selector xpath="crm:customers/crm:customer/crm:accountManager"/>
+      <xs:field xpath="@ref"/>
+    </xs:keyref>
+  </xs:element>
+
+  <xs:complexType name="CustomerType">
+    <xs:sequence>
+      <xs:element name="companyName" type="crm:ShortText"/>
+      <xs:element name="contactPerson" type="crm:ContactType"/>
+      <xs:element name="industry" type="crm:ShortText"/>
+      <xs:element name="country" type="crm:ShortText"/>
+      <xs:element name="city" type="crm:ShortText"/>
+      <xs:element name="createdAt" type="xs:date"/>
+      <xs:element name="accountManager" type="crm:ReferenceType"/>
+      <xs:element name="interactions" type="crm:InteractionsType"/>
+      <xs:element name="opportunities" type="crm:OpportunitiesType"/>
+      <xs:element name="supportTickets" type="crm:TicketsType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="crm:CustomerId" use="required"/>
+    <xs:attribute name="status" type="crm:CustomerStatus" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ContactType">
+    <xs:sequence>
+      <xs:element name="firstName" type="crm:ShortText"/>
+      <xs:element name="lastName" type="crm:ShortText"/>
+      <xs:element name="email" type="crm:EmailType"/>
+      <xs:element name="phone" type="crm:PhoneType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReferenceType">
+    <xs:attribute name="ref" type="crm:EmployeeId" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="InteractionsType">
+    <xs:sequence>
+      <xs:element name="interaction" type="crm:InteractionType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="InteractionType">
+    <xs:sequence>
+      <xs:element name="summary" type="crm:LongText"/>
+      <xs:element name="nextAction" minOccurs="0">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="crm:LongText">
+              <xs:attribute name="dueDate" type="xs:date" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="crm:InteractionId" use="required"/>
+    <xs:attribute name="type" type="crm:InteractionTypeEnum" use="required"/>
+    <xs:attribute name="date" type="xs:date" use="required"/>
+    <xs:attribute name="employeeRef" type="crm:EmployeeId" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="OpportunitiesType">
+    <xs:sequence>
+      <xs:element name="opportunity" type="crm:OpportunityType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="OpportunityType">
+    <xs:attribute name="id" type="crm:OpportunityId" use="required"/>
+    <xs:attribute name="stage" type="crm:OpportunityStage" use="required"/>
+    <xs:attribute name="value" type="xs:decimal" use="required"/>
+    <xs:attribute name="currency" type="crm:CurrencyCode" use="required"/>
+    <xs:attribute name="expectedCloseDate" type="xs:date" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TicketsType">
+    <xs:sequence>
+      <xs:element name="ticket" type="crm:TicketType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TicketType">
+    <xs:sequence>
+      <xs:element name="title" type="crm:ShortText"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="crm:TicketId" use="required"/>
+    <xs:attribute name="priority" type="crm:Priority" use="required"/>
+    <xs:attribute name="status" type="crm:TicketStatus" use="required"/>
+    <xs:attribute name="openedAt" type="xs:date" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="EmployeeType">
+    <xs:sequence>
+      <xs:element name="name" type="crm:ShortText"/>
+      <xs:element name="role" type="crm:ShortText"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="crm:EmployeeId" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="ShortText"><xs:restriction base="xs:string"><xs:minLength value="2"/><xs:maxLength value="120"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="LongText"><xs:restriction base="xs:string"><xs:minLength value="5"/><xs:maxLength value="500"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="EmailType"><xs:restriction base="xs:string"><xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="PhoneType"><xs:restriction base="xs:string"><xs:pattern value="\+[0-9]{1,3}-[0-9]{3}-[0-9]{4}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="CustomerId"><xs:restriction base="xs:string"><xs:pattern value="CUST-[0-9A-Z]{3,8}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="EmployeeId"><xs:restriction base="xs:string"><xs:pattern value="EMP-[0-9]{3}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="InteractionId"><xs:restriction base="xs:string"><xs:pattern value="INT-[0-9]{3}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="OpportunityId"><xs:restriction base="xs:string"><xs:pattern value="OPP-[0-9]{3}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="TicketId"><xs:restriction base="xs:string"><xs:pattern value="TCK-[0-9]{3}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="CurrencyCode"><xs:restriction base="xs:string"><xs:enumeration value="USD"/><xs:enumeration value="EUR"/><xs:enumeration value="TRY"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="CustomerStatus"><xs:restriction base="xs:string"><xs:enumeration value="lead"/><xs:enumeration value="active"/><xs:enumeration value="inactive"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="InteractionTypeEnum"><xs:restriction base="xs:string"><xs:enumeration value="email"/><xs:enumeration value="call"/><xs:enumeration value="meeting"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="OpportunityStage"><xs:restriction base="xs:string"><xs:enumeration value="qualification"/><xs:enumeration value="proposal"/><xs:enumeration value="negotiation"/><xs:enumeration value="won"/><xs:enumeration value="lost"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Priority"><xs:restriction base="xs:string"><xs:enumeration value="low"/><xs:enumeration value="medium"/><xs:enumeration value="high"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="TicketStatus"><xs:restriction base="xs:string"><xs:enumeration value="open"/><xs:enumeration value="in_progress"/><xs:enumeration value="closed"/></xs:restriction></xs:simpleType>
+</xs:schema>

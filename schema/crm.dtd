@@ -1,0 +1,59 @@
+<!ELEMENT crm:crmData (crm:customers, crm:employees)>
+<!ATTLIST crm:crmData
+  xmlns:crm CDATA #FIXED "https://example.edu/crm"
+  xmlns:xsi CDATA #IMPLIED
+  xsi:schemaLocation CDATA #IMPLIED
+  generatedAt CDATA #REQUIRED>
+
+<!ELEMENT crm:customers (crm:customer+)>
+<!ELEMENT crm:customer (crm:companyName, crm:contactPerson, crm:industry, crm:country, crm:city, crm:createdAt, crm:accountManager, crm:interactions, crm:opportunities, crm:supportTickets)>
+<!ATTLIST crm:customer id CDATA #REQUIRED status (lead|active|inactive) #REQUIRED>
+
+<!ELEMENT crm:companyName (#PCDATA)>
+<!ELEMENT crm:contactPerson (crm:firstName, crm:lastName, crm:email, crm:phone)>
+<!ELEMENT crm:firstName (#PCDATA)>
+<!ELEMENT crm:lastName (#PCDATA)>
+<!ELEMENT crm:email (#PCDATA)>
+<!ELEMENT crm:phone (#PCDATA)>
+<!ELEMENT crm:industry (#PCDATA)>
+<!ELEMENT crm:country (#PCDATA)>
+<!ELEMENT crm:city (#PCDATA)>
+<!ELEMENT crm:createdAt (#PCDATA)>
+
+<!ELEMENT crm:accountManager EMPTY>
+<!ATTLIST crm:accountManager ref CDATA #REQUIRED>
+
+<!ELEMENT crm:interactions (crm:interaction*)>
+<!ELEMENT crm:interaction (crm:summary, crm:nextAction?)>
+<!ATTLIST crm:interaction
+  id CDATA #REQUIRED
+  type (email|call|meeting) #REQUIRED
+  date CDATA #REQUIRED
+  employeeRef CDATA #REQUIRED>
+<!ELEMENT crm:summary (#PCDATA)>
+<!ELEMENT crm:nextAction (#PCDATA)>
+<!ATTLIST crm:nextAction dueDate CDATA #REQUIRED>
+
+<!ELEMENT crm:opportunities (crm:opportunity*)>
+<!ELEMENT crm:opportunity EMPTY>
+<!ATTLIST crm:opportunity
+  id CDATA #REQUIRED
+  stage (qualification|proposal|negotiation|won|lost) #REQUIRED
+  value CDATA #REQUIRED
+  currency (USD|EUR|TRY) #REQUIRED
+  expectedCloseDate CDATA #REQUIRED>
+
+<!ELEMENT crm:supportTickets (crm:ticket*)>
+<!ELEMENT crm:ticket (crm:title)>
+<!ATTLIST crm:ticket
+  id CDATA #REQUIRED
+  priority (low|medium|high) #REQUIRED
+  status (open|in_progress|closed) #REQUIRED
+  openedAt CDATA #REQUIRED>
+<!ELEMENT crm:title (#PCDATA)>
+
+<!ELEMENT crm:employees (crm:employee+)>
+<!ELEMENT crm:employee (crm:name, crm:role)>
+<!ATTLIST crm:employee id CDATA #REQUIRED>
+<!ELEMENT crm:name (#PCDATA)>
+<!ELEMENT crm:role (#PCDATA)>

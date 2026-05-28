@@ -1,0 +1,17 @@
+<crm:customer xmlns:crm="https://example.edu/crm" id="CUST-DUP" status="lead">
+  <crm:companyName>Duplicate Email Example</crm:companyName>
+  <crm:contactPerson>
+    <crm:firstName>Test</crm:firstName>
+    <crm:lastName>User</crm:lastName>
+    <crm:email>emma.wilson@novatech.example</crm:email>
+    <crm:phone>+1-555-0199</crm:phone>
+  </crm:contactPerson>
+  <crm:industry>Software</crm:industry>
+  <crm:country>United States</crm:country>
+  <crm:city>Austin</crm:city>
+  <crm:createdAt>2026-05-17</crm:createdAt>
+  <crm:accountManager ref="EMP-001"/>
+  <crm:interactions/>
+  <crm:opportunities/>
+  <crm:supportTickets/>
+</crm:customer>

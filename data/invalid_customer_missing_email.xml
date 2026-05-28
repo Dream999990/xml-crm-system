@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<crm:crmData xmlns:crm="https://example.edu/crm"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://example.edu/crm ../schema/crm.xsd"
+             generatedAt="2026-05-17T12:00:00+03:00">
+  <crm:customers>
+    <crm:customer id="CUST-BAD" status="active">
+      <crm:companyName>Broken Example Ltd.</crm:companyName>
+      <crm:contactPerson>
+        <crm:firstName>Missing</crm:firstName>
+        <crm:lastName>Email</crm:lastName>
+        <crm:phone>+1-555-9999</crm:phone>
+      </crm:contactPerson>
+      <crm:industry>Testing</crm:industry>
+      <crm:country>United States</crm:country>
+      <crm:city>Test City</crm:city>
+      <crm:createdAt>2026-05-01</crm:createdAt>
+      <crm:accountManager ref="EMP-001"/>
+      <crm:interactions/>
+      <crm:opportunities/>
+      <crm:supportTickets/>
+    </crm:customer>
+  </crm:customers>
+  <crm:employees>
+    <crm:employee id="EMP-001"><crm:name>Sophia Carter</crm:name><crm:role>Senior Account Manager</crm:role></crm:employee>
+  </crm:employees>
+</crm:crmData>
